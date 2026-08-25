@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#F2E9D6">
+    <meta name="description" content="Mini Farm — ферма в Telegram и в браузере">
+
+    <title>Mini Farm</title>
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+
+    <link rel="stylesheet" href="/css/base.css?v=2">
+    <link rel="stylesheet" href="/css/layout.css?v=2">
+    <link rel="stylesheet" href="/css/farm.css?v=2">
+    <link rel="stylesheet" href="/css/components.css?v=2">
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+
+<div id="loader" class="loader">
+    <div class="loader-emoji">🌾</div>
+    <div class="loader-text">Ферма просыпается…</div>
+</div>
+
+<div id="app" class="app hidden">
+
+    <aside class="sidebar">
+        <div class="brand"><span>🌿</span> Mini Farm</div>
+
+        <nav class="nav">
+            <button class="nav-item active" data-screen="farm">
+                <span class="nav-ico">🏡</span> Ферма
+            </button>
+            <button class="nav-item" data-screen="shop">
+                <span class="nav-ico">🛒</span> Магазин
+            </button>
+            <button class="nav-item" data-screen="storage">
+                <span class="nav-ico">📦</span> Склад
+            </button>
+            <button class="nav-item" data-screen="tasks">
+                <span class="nav-ico">📋</span> Задания
+                <span class="nav-badge hidden" data-badge="tasks">!</span>
+            </button>
+            <button class="nav-item" data-screen="achievements">
+                <span class="nav-ico">⭐</span> Достижения
+            </button>
+            <button class="nav-item" data-screen="profile">
+                <span class="nav-ico">👤</span> Профиль
+            </button>
+        </nav>
+
+        <div class="sidebar-player">
+            <span class="avatar" id="sp-avatar">🧑‍🌾</span>
+            <div class="sp-body">
+                <div class="sp-name" id="sp-name">Фермер</div>
+                <div class="sp-level" id="sp-level">Уровень 1</div>
+                <div class="bar bar-xp"><i id="sp-xp-bar" style="width:0"></i></div>
+                <div class="sp-xp" id="sp-xp">0 / 100</div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="main">
+        <header class="topbar">
+            <div class="res coins">
+                <i>🪙</i><span class="res-value" id="res-coins">0</span>
+            </div>
+            <div class="res gems">
+                <i>💎</i><span class="res-value" id="res-gems">0</span>
+            </div>
+            <div class="res energy">
+                <i>⚡</i><span class="res-value" id="res-energy">0 / 100</span>
+                <button class="res-add hidden" id="energy-add"
+                        title="Пополнить энергию за кристаллы">+</button>
+            </div>
+
+            <span class="spacer"></span>
+
+            <button class="icon-btn" id="btn-settings" title="Настройки">⚙️</button>
+        </header>
+
+        <main class="content" id="content"></main>
+    </div>
+
+    <nav class="tabbar">
+        <button class="tab active" data-screen="farm">
+            <span class="tab-ico">🏡</span> Ферма
+        </button>
+        <button class="tab" data-screen="shop">
+            <span class="tab-ico">🛒</span> Магазин
+        </button>
+        <button class="tab" data-screen="storage">
+            <span class="tab-ico">📦</span> Склад
+        </button>
+        <button class="tab" data-screen="tasks">
+            <span class="tab-ico">📋</span> Задания
+            <span class="dot hidden" data-badge="tasks"></span>
+        </button>
+        <button class="tab" data-screen="profile">
+            <span class="tab-ico">👤</span> Профиль
+        </button>
+    </nav>
+
+</div>
+
+<div id="toast-host" class="toast-host"></div>
+<div id="sheet-host" class="sheet-host hidden"></div>
+
+<script type="module" src="/js/app.js?v=2"></script>
+
+</body>
+
+</html>
